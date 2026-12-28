@@ -14,8 +14,8 @@ const whatsappNumber = '923474063485'
 
 const projects = [
   { name: 'Bella Cucina', category: 'Restaurant Website', description: 'A modern, responsive Italian restaurant website built to bring the warmth and character of Bella Cucina to the web.', liveUrl: 'https://bella-cucina-deployment.vercel.app/', githubUrl: 'https://github.com/muazrana234-dotcom/bella-cucina', preview: 'bella' },
-  { name: 'Luxe Studio', category: 'Salon & Beauty Website', description: 'A premium salon website featuring services, pricing, team members, a gallery, appointment booking, and responsive design.', liveUrl: '[ADD LUXE STUDIO VERCEL URL]', githubUrl: '[ADD LUXE STUDIO GITHUB URL]', preview: 'luxe' },
-  { name: 'Urban Cart', category: 'E-commerce Website', description: 'A modern e-commerce website featuring product categories, listings, search, filters, a shopping cart, quantity management, and checkout.', liveUrl: '[ADD URBAN CART VERCEL URL]', githubUrl: 'https://github.com/muazrana234-dotcom/urban-cart', preview: 'urban' },
+  { name: 'Luxe Studio', category: 'Salon & Beauty Website', description: 'A premium salon website featuring services, pricing, team members, a gallery, appointment booking, and responsive design.', liveUrl: 'https://luxe-studio-phi.vercel.app/', githubUrl: '[ADD LUXE STUDIO GITHUB URL]', preview: 'luxe' },
+  { name: 'Urban Cart', category: 'E-commerce Website', description: 'A modern e-commerce website featuring product categories, listings, search, filters, a shopping cart, quantity management, and checkout.', liveUrl: 'https://urban-cart-bddx.vercel.app/', githubUrl: 'https://github.com/muazrana234-dotcom/urban-cart', preview: 'urban' },
 ]
 
 function ProjectPreview({ project }) {
