@@ -12,6 +12,34 @@ const skills = [
 
 const whatsappNumber = '923474063485'
 
+const projects = [
+  { name: 'Bella Cucina', category: 'Restaurant Website', description: 'A modern, responsive Italian restaurant website built to bring the warmth and character of Bella Cucina to the web.', liveUrl: 'https://bella-cucina-deployment.vercel.app/', githubUrl: 'https://github.com/muazrana234-dotcom/bella-cucina', preview: 'bella' },
+  { name: 'Luxe Studio', category: 'Salon & Beauty Website', description: 'A premium salon website featuring services, pricing, team members, a gallery, appointment booking, and responsive design.', liveUrl: '[ADD LUXE STUDIO VERCEL URL]', githubUrl: '[ADD LUXE STUDIO GITHUB URL]', preview: 'luxe' },
+  { name: 'Urban Cart', category: 'E-commerce Website', description: 'A modern e-commerce website featuring product categories, listings, search, filters, a shopping cart, quantity management, and checkout.', liveUrl: '[ADD URBAN CART VERCEL URL]', githubUrl: 'https://github.com/muazrana234-dotcom/urban-cart', preview: 'urban' },
+]
+
+function ProjectPreview({ project }) {
+  const content = {
+    bella: <><div className="preview-brand">bella<span>cucina</span><i>RISTORANTE · ITALIANO</i></div><div className="preview-headline">A taste of<br /><em>Italy.</em></div><div className="preview-rule" /><span className="preview-note">GOOD FOOD. GOOD COMPANY.</span><span className="preview-seal">BUON<br />APPETITO</span></>,
+    luxe: <><div className="preview-brand">LUXE <span>STUDIO</span><i>BEAUTY · WELLNESS · YOU</i></div><div className="preview-headline">Your moment<br /><em>to glow.</em></div><div className="preview-rule" /><span className="preview-note">A LITTLE LUXURY, EVERY DAY</span><span className="preview-seal">BOOK<br />YOUR VISIT</span></>,
+    urban: <><div className="preview-brand">urban<span>cart</span><i>THOUGHTFUL FINDS FOR EVERY DAY</i></div><div className="preview-headline">Find your<br /><em>everyday.</em></div><div className="preview-rule" /><span className="preview-note">CURATED GOODS · EASY CHECKOUT</span><span className="preview-seal">SHOP<br />THE EDIT</span></>,
+  }
+  return <div className={`project-preview preview-${project.preview}`} role="img" aria-label={`${project.name} website preview placeholder`}>
+    <div className="preview-window"><div className="preview-top"><span>● ● ●</span><span>{project.preview}.example</span><span>↗</span></div><div className="preview-content">{content[project.preview]}</div></div>
+    <span className="preview-open">WEBSITE PREVIEW <ArrowIcon /></span>
+  </div>
+}
+
+function ProjectCard({ project }) {
+  return <article className="project-card">
+    <ProjectPreview project={project} />
+    <div className="project-details"><div className="project-meta"><span>{project.category}</span><span>PROJECT</span></div>
+      <h3>{project.name}<span>.</span></h3><p>{project.description}</p>
+      <div className="project-links"><a className="button button-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo <ArrowIcon /></a><a className="button button-outline" href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub code <ArrowIcon diagonal /></a></div>
+    </div>
+  </article>
+}
+
 function ArrowIcon({ diagonal = false }) {
   return <span aria-hidden="true" className={`arrow ${diagonal ? 'arrow-diagonal' : ''}`}>↗</span>
 }
@@ -124,24 +152,14 @@ function App() {
         <section className="projects section-pad" id="projects">
           <div className="container">
             <div className="projects-heading">
-              <SectionHeading eyebrow="03 — SELECTED WORK" title={<>One project.<br /><em>Made with care.</em></>}>
-                A look at a recent build, designed to bring a local dining experience online.
+              <SectionHeading eyebrow="03 - SELECTED WORK" title={<>Selected work.<br /><em>Made with care.</em></>}>
+                A selection of responsive websites built for real-world businesses and experiences.
               </SectionHeading>
-              <span className="project-count">01 <i>PROJECT</i></span>
+              <span className="project-count">03 <i>PROJECTS</i></span>
             </div>
-            <article className="project-card">
-              <a className="project-preview" href="https://bella-cucina-deployment.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Bella Cucina live website">
-                <div className="preview-window"><div className="preview-top"><span>● ● ●</span><span>bellacucina.it</span><span>↗</span></div><div className="preview-content"><div className="preview-brand">bella<span>cucina</span><i>RISTORANTE · ITALIANO</i></div><div className="preview-headline">A taste of<br /><em>Italy.</em></div><div className="preview-rule" /><span className="preview-note">GOOD FOOD. GOOD COMPANY.</span><span className="preview-seal">BUON<br />APPETITO</span></div></div>
-                <span className="preview-open">OPEN LIVE SITE <ArrowIcon /></span>
-              </a>
-              <div className="project-details">
-                <div className="project-meta"><span>RESTAURANT WEBSITE</span><span>2025</span></div>
-                <h3>Bella Cucina<span>.</span></h3>
-                <p>A modern, responsive Italian restaurant website built to bring the warmth and character of Bella Cucina to the web.</p>
-                <div className="tech-list"><span>React</span><span>JavaScript</span><span>CSS</span></div>
-                <div className="project-links"><a className="button button-primary" href="https://bella-cucina-deployment.vercel.app/" target="_blank" rel="noreferrer">Live demo <ArrowIcon /></a><a className="button button-outline" href="https://github.com/muazrana234-dotcom/bella-cucina" target="_blank" rel="noreferrer">Source code <ArrowIcon diagonal /></a></div>
-              </div>
-            </article>
+            <div className="projects-grid">
+              {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+            </div>
           </div>
         </section>
 
