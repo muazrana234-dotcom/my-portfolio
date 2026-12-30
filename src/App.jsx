@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import bellaPreview from '../Bella-cucina.png'
+import luxePreview from '../Luxe-studio.png'
+import urbanPreview from '../Urban-cart.png'
 import './App.css'
 
 const email = 'muaz.rana234@gmail.com'
@@ -15,6 +18,7 @@ const projects = [
     liveUrl: 'https://bella-cucina-deployment.vercel.app/',
     githubUrl: 'https://github.com/muazrana234-dotcom/bella-cucina',
     preview: 'bella',
+    image: bellaPreview,
     number: '01',
   },
   {
@@ -24,6 +28,7 @@ const projects = [
     liveUrl: 'https://luxe-studio-phi.vercel.app/',
     githubUrl: 'https://github.com/muazrana234-dotcom/Luxe-studio',
     preview: 'luxe',
+    image: luxePreview,
     number: '02',
   },
   {
@@ -33,6 +38,7 @@ const projects = [
     liveUrl: 'https://urban-cart-bddx.vercel.app/',
     githubUrl: 'https://github.com/muazrana234-dotcom/urban-cart',
     preview: 'urban',
+    image: urbanPreview,
     number: '03',
   },
 ]
@@ -58,12 +64,12 @@ function Arrow({ diagonal = false }) {
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const links = [['Home', '#home'], ['About', '#about'], ['Projects', '#projects'], ['Contact', '#contact']]
+  const links = [['Home', '#home'], ['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Contact', '#contact']]
 
   return (
     <header className="site-header">
       <nav className="nav container" aria-label="Main navigation">
-        <a className="wordmark" href="#home" onClick={() => setMenuOpen(false)} aria-label="Muaz, home">muaz<span>.</span></a>
+        <a className="wordmark" href="#home" onClick={() => setMenuOpen(false)} aria-label="Muaz, home">Muaz<span>.</span></a>
         <button
           className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
           type="button"
@@ -94,25 +100,10 @@ function SectionIntro({ number, label, title, children }) {
 }
 
 function ProjectPreview({ project }) {
-  const copy = {
-    bella: { brand: <>bella<span>cucina</span></>, tag: 'RISTORANTE · ITALIANO', title: <>A taste of<br /><em>Italy.</em></>, note: 'GOOD FOOD. GOOD COMPANY.', stamp: 'BUON\nAPPETITO' },
-    luxe: { brand: <>LUXE <span>STUDIO</span></>, tag: 'BEAUTY · WELLNESS · YOU', title: <>Your moment<br /><em>to glow.</em></>, note: 'A LITTLE LUXURY, EVERY DAY', stamp: 'BOOK\nYOUR VISIT' },
-    urban: { brand: <>urban<span>cart</span></>, tag: 'THOUGHTFUL FINDS FOR EVERY DAY', title: <>Find your<br /><em>everyday.</em></>, note: 'CURATED GOODS · EASY CHECKOUT', stamp: 'SHOP\nTHE EDIT' },
-  }[project.preview]
-
   return (
-    <div className={`project-preview preview-${project.preview}`} aria-label={`Illustrated preview artwork for ${project.name}`}>
-      <div className="preview-browser">
-        <div className="browser-bar"><span className="browser-dots"><i /><i /><i /></span><span>{project.name.toLowerCase().replaceAll(' ', '')}.com</span><span className="browser-symbol">↗</span></div>
-        <div className="preview-page">
-          <div className="preview-brand">{copy.brand}<small>{copy.tag}</small></div>
-          <div className="preview-title">{copy.title}</div>
-          <div className="preview-rule" />
-          <span className="preview-note">{copy.note}</span>
-          <span className="preview-stamp">{copy.stamp.split('\n').map((line) => <span key={line}>{line}</span>)}</span>
-        </div>
-      </div>
-      <span className="preview-caption">PROJECT {project.number} <span>·</span> WEBSITE CONCEPT</span>
+    <div className={`project-preview preview-${project.preview}`}>
+      <img src={project.image} alt={`${project.name} website screenshot`} loading="lazy" />
+      <span className="preview-caption">PROJECT {project.number} <span>·</span> LIVE SITE</span>
     </div>
   )
 }
@@ -128,8 +119,8 @@ function ProjectCard({ project }) {
         <h3>{project.name}</h3>
         <p>{project.description}</p>
         <div className="project-links">
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live website <Arrow /></a>
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">Source code <Arrow diagonal /></a>
+          <a className="button button-dark" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live website <Arrow /></a>
+          <a className="button button-dark" href={project.githubUrl} target="_blank" rel="noopener noreferrer">Source code <Arrow diagonal /></a>
         </div>
       </div>
     </article>
@@ -141,8 +132,17 @@ function ContactForm() {
 
   function handleSubmit(event) {
     event.preventDefault()
-    const body = `From: ${form.name} (${form.senderEmail})\n\n${form.message}`
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`
+    const message = [
+      'Hello Muaz, I have a project inquiry.',
+      '',
+      `Name: ${form.name}`,
+      `Email: ${form.senderEmail}`,
+      `Subject: ${form.subject}`,
+      '',
+      'Project details:',
+      form.message,
+    ].join('\n')
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
   }
 
   function update(event) {
@@ -151,12 +151,13 @@ function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
-      <label>Name<input name="name" autoComplete="name" value={form.name} onChange={update} required /></label>
-      <label>Email<input name="senderEmail" type="email" autoComplete="email" value={form.senderEmail} onChange={update} required /></label>
-      <label className="form-full">Subject<input name="subject" value={form.subject} onChange={update} required /></label>
-      <label className="form-full">Message<textarea name="message" rows="4" value={form.message} onChange={update} required /></label>
-      <button className="button button-dark form-full" type="submit">Send message <Arrow /></button>
-      <p className="form-note">This opens your email app with a draft addressed to Muaz.</p>
+      <div className="form-heading"><h3>Tell me about your project</h3><p>Share a few details and I’ll get back to you on WhatsApp.</p></div>
+      <label>Name<input name="name" autoComplete="name" placeholder="Your name" value={form.name} onChange={update} required /></label>
+      <label>Email<input name="senderEmail" type="email" autoComplete="email" placeholder="you@example.com" value={form.senderEmail} onChange={update} required /></label>
+      <label className="form-full">Subject<input name="subject" placeholder="What would you like to build?" value={form.subject} onChange={update} required /></label>
+      <label className="form-full">Message<textarea name="message" rows="4" placeholder="A little about your goals, timeline, or requirements..." value={form.message} onChange={update} required /></label>
+      <button className="button button-dark form-full" type="submit">Send via WhatsApp <Arrow /></button>
+      <p className="form-note">WhatsApp opens with your message ready to send.</p>
     </form>
   )
 }
@@ -169,18 +170,26 @@ function App() {
         <section className="hero" id="home">
           <div className="container hero-layout">
             <div className="hero-copy">
-              <p className="hero-kicker"><span className="kicker-mark" /> Hello, I’m Muaz</p>
-              <h1>Frontend developer building <em>modern digital experiences.</em></h1>
+              <p className="hero-kicker"><span className="kicker-mark" /> Hello, I’m Muaz — a <span>Frontend Developer</span></p>
+              <h1>I Build Digital<br /><em>Experiences</em><br />That Matter<span className="period">.</span></h1>
               <p className="hero-description">I design and develop responsive, user-friendly websites that help businesses establish a strong online presence and deliver better digital experiences.</p>
               <div className="hero-actions">
                 <a className="button button-dark" href="#projects">View my work <Arrow /></a>
                 <a className="button button-text" href="#contact">Let’s talk <span aria-hidden="true">↓</span></a>
               </div>
-              <div className="hero-meta"><span>FRONTEND DEVELOPMENT</span><span>BASED IN PAKISTAN</span></div>
+              <div className="hero-meta"><span>01 / 05</span><span className="hero-meta-rule" /><span>SCROLL TO EXPLORE</span></div>
             </div>
-            <div className="hero-visual" aria-hidden="true">
-              <div className="visual-frame"><div className="visual-label">A DIGITAL CRAFT</div><div className="visual-monogram">M<span>.</span></div><div className="visual-code"><span>const</span> idea = <b>“make it useful”</b><br /><span>return</span> <i>&lt;beautifulWeb /&gt;</i></div><div className="visual-bottom"><span>DESIGN MINDED</span><span>CODE DRIVEN</span></div></div>
-              <span className="visual-index">01 — 04</span>
+            <div className="hero-visual" aria-label="Abstract frontend development illustration" role="img">
+              <div className="hero-art">
+                <div className="art-glow" />
+                <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
+                <div className="art-core"><span>MUAZ</span><i>FRONTEND<br />DEVELOPER</i></div>
+                <span className="float-tag tag-react">&lt;React /&gt;</span>
+                <span className="float-tag tag-css">{'{ CSS }'}</span>
+                <span className="float-tag tag-js">JS</span>
+                <span className="art-spark spark-one">✳</span><span className="art-spark spark-two">✳</span>
+                <span className="art-caption">CRAFTING FOR THE WEB <b>✦</b></span>
+              </div>
             </div>
           </div>
           <a className="hero-scroll" href="#about"><span>SCROLL TO EXPLORE</span><i /></a>
@@ -194,21 +203,29 @@ function App() {
             <div className="about-copy">
               <p>I like turning ideas into responsive digital experiences, from shaping a layout to bringing it to life in React. My focus is on thoughtful UI implementation, accessible interactions, and code that stays straightforward to maintain.</p>
               <p>Whether it’s a business website or an online store, I aim to make the experience feel natural for the people using it and polished for the people behind it.</p>
-              <div className="skills-block" id="skills"><span className="eyebrow"><span>TOOLKIT</span></span><div className="skill-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></div>
             </div>
+          </div>
+        </section>
+
+        <section className="skills section-pad" id="skills">
+          <div className="container">
+            <SectionIntro number="02" label="MY TOOLKIT" title={<>Skills I bring<br /><em>to the table.</em></>}>
+              A focused toolkit for building responsive, dependable experiences from the ground up.
+            </SectionIntro>
+            <div className="skills-grid">{skills.map((skill, index) => <article className="skill-card" key={skill}><div className="skill-top"><span>0{index + 1}</span><span>{['Markup', 'Styling', 'Language', 'Framework', 'Tooling', 'Backend'][index]}</span></div><span className="skill-mark" aria-hidden="true">{['5', '3', 'JS', 'R', 'V', 'N'][index]}</span><h3>{skill}</h3></article>)}</div>
           </div>
         </section>
 
         <section className="projects section-pad" id="projects">
           <div className="container">
-            <div className="projects-heading"><SectionIntro number="02" label="SELECTED WORK" title={<>A few things<br />I’ve <em>made.</em></>}><>Three projects, each shaped around a different kind of business and customer experience.</></SectionIntro><span className="project-total">03 <small>PROJECTS</small></span></div>
+            <div className="projects-heading"><SectionIntro number="03" label="SELECTED WORK" title={<>A few things<br />I’ve <em>made.</em></>}><>Three projects, each shaped around a different kind of business and customer experience.</></SectionIntro><span className="project-total">03 <small>PROJECTS</small></span></div>
             <div className="projects-grid">{projects.map((project) => <ProjectCard key={project.name} project={project} />)}</div>
           </div>
         </section>
 
         <section className="services section-pad" id="services">
           <div className="container services-layout">
-            <SectionIntro number="03" label="HOW I CAN HELP" title={<>Useful websites,<br /><em>built for people.</em></>}>
+            <SectionIntro number="04" label="HOW I CAN HELP" title={<>Useful websites,<br /><em>built for people.</em></>}>
               From the first page structure to the finished responsive interface, I can help bring a web project to life.
             </SectionIntro>
             <div className="service-list">{services.map(([number, title, description]) => <article className="service-row" key={title}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div><span className="service-arrow" aria-hidden="true">↗</span></article>)}</div>
@@ -217,19 +234,19 @@ function App() {
 
         <section className="process section-pad">
           <div className="container">
-            <SectionIntro number="04" label="THE PROCESS" title={<>Simple steps.<br /><em>Thoughtful work.</em></>} />
+            <SectionIntro number="05" label="THE PROCESS" title={<>Simple steps.<br /><em>Thoughtful work.</em></>} />
             <div className="process-grid">{processSteps.map(([number, title, description]) => <article className="process-step" key={number}><span className="process-number">{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
           </div>
         </section>
 
         <section className="contact section-pad" id="contact">
           <div className="container">
-            <div className="contact-heading"><SectionIntro number="05" label="CONTACT" title={<>Have a project<br />in <em>mind?</em></>}><>Let’s discuss your ideas and build something great together.</></SectionIntro><div className="contact-direct"><span className="eyebrow">SAY HELLO</span><a href={`mailto:${email}`}>{email} <Arrow /></a><a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <Arrow /></a><a href="https://github.com/muazrana234-dotcom" target="_blank" rel="noopener noreferrer">GitHub profile <Arrow /></a></div></div>
+            <div className="contact-heading"><SectionIntro number="06" label="CONTACT" title={<>Have a project<br />in <em>mind?</em></>}><>Let’s discuss your ideas and build something great together.</></SectionIntro><div className="contact-direct"><span className="eyebrow">SAY HELLO</span><a href={`mailto:${email}`}>{email} <Arrow /></a><a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <Arrow /></a><a href="https://github.com/muazrana234-dotcom" target="_blank" rel="noopener noreferrer">GitHub profile <Arrow /></a></div></div>
             <ContactForm />
           </div>
         </section>
       </main>
-      <footer className="footer"><div className="container footer-inner"><a className="wordmark" href="#home">muaz<span>.</span></a><span>Frontend Developer</span><div className="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><span className="copyright">© {currentYear} Muaz</span><a className="back-top" href="#home" aria-label="Back to top">↑</a></div></footer>
+      <footer className="footer"><div className="container footer-inner"><a className="wordmark" href="#home">Muaz<span>.</span></a><span>Frontend Developer</span><div className="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><span className="copyright">© {currentYear} Muaz</span><a className="back-top" href="#home" aria-label="Back to top">↑</a></div></footer>
     </>
   )
 }

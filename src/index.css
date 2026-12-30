@@ -2,20 +2,20 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #191919;
-  background: #f8f8f6;
+  color: #eef3ff;
+  background: #080b12;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --bg: #f8f8f6;
-  --paper: #fff;
-  --ink: #191919;
-  --muted: #74746f;
-  --accent: #879b70;
-  --line: #e5e5df;
+  --bg: #080b12;
+  --paper: #0d121d;
+  --ink: #eef3ff;
+  --muted: #9aa7ba;
+  --accent: #9b73f7;
+  --line: #252f40;
   --heading: 'Manrope', sans-serif;
   scroll-behavior: smooth;
   scroll-padding-top: 86px;
@@ -26,7 +26,7 @@ body { margin: 0; min-width: 320px; background: var(--bg); }
 button, input, textarea { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; }
-::selection { background: #dce5d3; color: var(--ink); }
+::selection { background: #573b96; color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #root { min-height: 100vh; overflow: clip; }
 
